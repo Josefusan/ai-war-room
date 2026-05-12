@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "autoCompactEnabled": true,
+  "autoCompactWindow": 200000,
+  "cleanupPeriodDays": 90,
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/josephd.clarksidekick/war-room/.claude/hooks/war-room-context-hook.sh session-start",
+            "timeout": 10,
+            "statusMessage": "Loading optimized War Room context"
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/josephd.clarksidekick/war-room/.claude/hooks/war-room-context-hook.sh user-prompt",
+            "timeout": 10,
+            "statusMessage": "Applying War Room context discipline"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/josephd.clarksidekick/war-room/.claude/hooks/war-room-context-hook.sh pre-tool",
+            "timeout": 10,
+            "statusMessage": "Checking War Room safety gates"
+          }
+        ]
+      },
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/josephd.clarksidekick/war-room/.claude/hooks/war-room-context-hook.sh pre-tool",
+            "timeout": 10,
+            "statusMessage": "Checking StrategyValidationGate"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/josephd.clarksidekick/war-room/.claude/hooks/war-room-context-hook.sh post-tool",
+            "timeout": 10,
+            "statusMessage": "Updating War Room carryover context"
+          }
+        ]
+      },
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/josephd.clarksidekick/war-room/.claude/hooks/war-room-context-hook.sh subagent-stop",
+            "timeout": 10,
+            "statusMessage": "Verifying sub-agent output against anchor"
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "matcher": "Write|Edit|Bash|Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/josephd.clarksidekick/war-room/.claude/hooks/war-room-context-hook.sh tool-failure",
+            "timeout": 10,
+            "statusMessage": "Logging War Room tool failure"
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "matcher": "manual|auto",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/josephd.clarksidekick/war-room/.claude/hooks/war-room-context-hook.sh precompact",
+            "timeout": 10,
+            "statusMessage": "Preserving compact War Room context"
+          }
+        ]
+      }
+    ],
+    "PostCompact": [
+      {
+        "matcher": "manual|auto",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/josephd.clarksidekick/war-room/.claude/hooks/war-room-context-hook.sh postcompact",
+            "timeout": 10,
+            "statusMessage": "Restoring compact War Room context"
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/josephd.clarksidekick/war-room/.claude/hooks/war-room-context-hook.sh subagent-start",
+            "timeout": 10,
+            "statusMessage": "Loading sub-agent context anchor"
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/josephd.clarksidekick/war-room/.claude/hooks/war-room-context-hook.sh subagent-stop",
+            "timeout": 10,
+            "statusMessage": "Reviewing sub-agent output quality"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "matcher": "",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/Users/josephd.clarksidekick/war-room/.claude/hooks/war-room-context-hook.sh stop",
+            "timeout": 10,
+            "statusMessage": "Writing War Room session carryover"
+          }
+        ]
+      }
+    ]
+  }
+}

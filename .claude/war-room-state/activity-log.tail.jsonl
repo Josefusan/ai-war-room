@@ -1,0 +1,16 @@
+{"ts":"2026-05-10T19:25:54Z","event":"session-start","payload":"{}"}
+{"ts":"2026-05-10T19:46:00Z","event":"pre-tool","payload":"{\"tool_name\":\"Agent\",\"tool_input\":{\"prompt\":\"Strategy Analyst: can this make $5 every 5 minutes?\"}}"}
+{"ts":"2026-05-10T19:46:02Z","event":"subagent-stop","payload":"{\"tool_name\":\"Agent\",\"tool_response\":{\"summary\":\"Strategy Analyst output using STRATEGY_ANALYST_AGENT_SOURCE_OF_TRUTH.md\"}}"}
+{"ts":"2026-05-10T19:46:04Z","event":"stop","payload":"{}"}
+{"ts":"2026-05-10T19:46:24Z","event":"stop","payload":"{}"}
+{"ts":"2026-05-10T20:49:11Z","event":"user-prompt","payload":"{\"prompt\":\"inventory logs only\"}"}
+{"ts":"2026-05-10T20:49:11Z","event":"user-prompt","payload":"{\"prompt\":\"estimate profit and EV\"}"}
+{"ts":"2026-05-10T20:50:37Z","event":"session-start","payload":"{}"}
+{"ts":"2026-05-10T20:50:37Z","event":"pre-tool","payload":"{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"ls\"}}"}
+{"ts":"2026-05-10T20:50:37Z","event":"post-tool","payload":"{\"tool_name\":\"Edit\",\"tool_response\":{\"success\":true}}"}
+{"ts":"2026-05-10T20:50:37Z","event":"tool-failure","payload":"{\"tool_name\":\"Bash\",\"tool_input\":{\"command\":\"false\"}}"}
+{"ts":"2026-05-10T20:50:37Z","event":"precompact","payload":"{}"}
+{"ts":"2026-05-10T20:50:37Z","event":"postcompact","payload":"{}"}
+{"ts":"2026-05-10T20:50:37Z","event":"subagent-start","payload":"{}"}
+{"ts":"2026-05-10T20:50:37Z","event":"subagent-stop","payload":"{\"agent\":\"logs-analyst\",\"anchor\":\"LOGS_ANALYST_SUB_AGENT_SOURCE_OF_TRUTH.md\"}"}
+{"ts":"2026-05-10T20:50:37Z","event":"stop","payload":"{}"}
